@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Hatsune Miku • Fan Site</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    background: radial-gradient(circle at top, #39c5bb, #06141f);
+    overflow-x: hidden;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 20px;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+}
+
+nav a {
+    color: #7fffd4;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+nav a:hover { text-shadow: 0 0 10px #7fffd4; }
+
+section {
+    min-height: 100vh;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.glitch {
+    font-size: 3em;
+    color: #7fffd4;
+    animation: flicker 2s infinite;
+}
+@keyframes flicker {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.85; }
+}
+
+.card {
+    max-width: 800px;
+    margin: auto;
+    background: rgba(0,0,0,0.4);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px #39c5bb;
+}
+
+.holo {
+    width: 280px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #39c5bb;
+    transition: 0.4s;
+}
+.holo:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px #7fffd4;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: 20px;
+    margin-top: 40px;
+}
+.gallery img {
+    width: 100%;
+    border-radius: 15px;
+    transition: 0.4s;
+}
+.gallery img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #39c5bb;
+}
+
+footer {
+    padding: 30px;
+    opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<nav>
+    <a href="#home">Accueil</a>
+    <a href="#music">Musique</a>
+    <a href="#gallery">Galerie</a>
+    <a href="#about">À propos</a>
+</nav>
+
+<section id="home">
+    <h1 class="glitch">🎤 HATSUNE MIKU</h1>
+    <p>Diva virtuelle • Cyber Idol • Vocaloid 💙</p><br>
+    <img class="holo" src="https://i.imgur.com/Z6G8k9Y.png">
+</section>
+
+<!-- MUSIQUE -->
+<section id="music">
+    <div class="card">
+        <h2>🎶 Music Mode</h2>
+        <p>いますぐ輪廻 (Retry Now) / なきそ NAKISO ft. Hatsune Miku</p>
+
+        <iframe
+            width="100%"
+            height="166"
+            scrolling="no"
+            frameborder="no"
+            allow="autoplay"
+            src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/tetrazone-24194850/retry-now-nakiso-ft-hatsune&color=%2339c5bb&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false">
+        </iframe>
+    </div>
+</section>
+
+<!-- GALERIE -->
+<section id="gallery">
+    <h2>🖼️ Galerie</h2>
+    <div class="gallery">
+        <img src="https://static.wikitide.net/projectsekaiwiki/thumb/9/9f/Jacket048.png/220px-Jacket048.png">
+        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/31/bd/63/31bd6345-fa86-d38e-a977-951010d0a9bc/4511820-60130.jpg/2400x2400bb.jpg">
+        <img src="https://f4.bcbits.com/img/a2626943520_16.jpg">
+        <img src="https://i.scdn.co/image/ab67616d00001e0221333eb66e3cf9f3818e789f">
+        <img src="https://i.imgur.com/YW1FZkU.jpg">
+        <img src="https://i.imgur.com/vmJxZrK.jpg">
+        <img src="https://i.imgur.com/R5XQhZ0.jpg">
+        <img src="https://i.imgur.com/8yKX9YH.jpg">
+    </div>
+</section>
+
+<section id="about">
+    <div class="card">
+        <h2>💿 À propos</h2>
+        <p>
+            Hatsune Miku est une icône mondiale née de la technologie Vocaloid.
+            Elle appartient à tous ceux qui la font chanter.
+        </p>
+    </div>
+</section>
+
+<footer>
+    Fan site non officiel • Miku forever 💙
+</footer>
+
+<script>
+const c = document.getElementById("bg");
+const ctx = c.getContext("2d");
+c.width = innerWidth;
+c.height = innerHeight;
+
+let particles = Array.from({length: 90}, () => ({
+    x: Math.random()*c.width,
+    y: Math.random()*c.height,
+    r: Math.random()*2+1,
+    dx: Math.random()-0.5,
+    dy: Math.random()-0.5
+}));
+
+function animate() {
+    ctx.clearRect(0,0,c.width,c.height);
+    particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle="#7fffd4";
+        ctx.fill();
+        p.x += p.dx;
+        p.y += p.dy;
+        if(p.x<0||p.x>c.width) p.dx*=-1;
+        if(p.y<0||p.y>c.height) p.dy*=-1;
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
